@@ -162,3 +162,6 @@
 .pst .ps{display:none}.pst .pic .pt{padding-bottom:19cqi}.pst .p-full .pt{padding-bottom:3cqi}
 @media(min-width:981px){.band .in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:34px clamp(48px,6vw,96px)}.bs .o-site{zoom:.74}.bs .o-app{zoom:.58}}
 .pic.x-community>img,.pic.x-garages>img{object-position:78% 50%}
+.desk{--ok:#15803d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/1.5em no-repeat}
+:where(.tick){position:relative}.tick:not(.dsh):after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:var(--ok);animation:tick 1.6s both}.s-food .dsh.tick .ic{background:var(--ok);background-size:74%;color:#0000;animation:tick2 .4s both}
+@keyframes tick{0%{opacity:0;scale:.85}10%{opacity:1;scale:1.05}18%,85%{opacity:1;scale:1}100%{opacity:0}}@keyframes tick2{50%{scale:1.25}}

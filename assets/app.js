@@ -177,6 +177,8 @@ if (desk) {
       const n = [...step.parentElement.children].indexOf(step);
       all('.prog', desk).forEach((p) => [...p.children].forEach((li, i) => { li.className = i < n ? 'done' : i === n ? 'now' : ''; }));
     }
+    // The button itself answers first: a green tick for a moment.
+    if (!step) { b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); clearTimeout(b.tick); b.tick = setTimeout(() => b.classList.remove('tick'), 1600); }
     // Every press lands in the system as a new line, moves its first number and starts the automation.
     const list = $('.rs5', desk);
     list.querySelector('.new')?.remove();
@@ -189,6 +191,13 @@ if (desk) {
   });
   // Drawn again on arrival, so that the days in the calendars are today's.
   if (me.sector) pickSector(me.sector, true); else draw();
+  // The photos of the other sectors come quietly, one after the other, once the scene is near.
+  if (!navigator.connection?.saveData) new IntersectionObserver(async ([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const list = DATA.sectors.flatMap((s) => Object.values(parts).flatMap((f) => f(s, '').match(/\/img\/s\/[^"')]+/g) || []));
+    for (const src of new Set(list)) await new Promise((ok) => { const i = new Image(); i.onload = i.onerror = ok; i.src = src; });
+  }, { rootMargin: '300px' }).observe(desk);
   const band = $('#clinics .bs'), clinic = DATA.sectors.find((s) => s.id === 'clinics');
   if (band) band.innerHTML = parts.web(clinic, clinic.k.brand) + parts.apps(clinic, clinic.k.brand);
   input.value = me.name;
