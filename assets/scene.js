@@ -125,7 +125,7 @@ export const sys = (S, n) => { const k = S.k, [top, step] = tops(k.bars), today 
 export const auto = (S) => `<div class="o-auto"><div class="ft5"><b>${ic('spark')}${S.auto[0]}</b><span>${U.on}<i></i></span></div><ol>${S.k.flow.map(([i, a, b, t], j) => `<li style="--i:${j}">${ic(i, 'nd')}<p><b>${a}</b><small>${b}</small></p><span>${num(t[0] === '+' ? `+${t.slice(1)} ${U.d}` : t)}${ic('check')}</span></li>`).join('')}</ol></div>`;
 
 // ---------- a post and a reel ----------
-export const art = (S, n) => { const p = S.k.post; return `<div class="pic p-${p.kind} x-${S.id}">${im(p.img)}<div class="pt"><p class="hd">${p.t}</p><p class="ps">${p.s}</p></div>${p.tag ? `<b class="tg">${num(p.tag)}</b>` : ''}<p class="pb">${tile(n)}${nm(n)}</p></div>`; };
+export const art = (S, n) => { const p = S.k.post; return `<div class="pic p-${p.kind} x-${S.id}">${im(p.img)}<div class="ptx"><p class="hd">${p.t}</p><p class="ps">${p.s}</p></div>${p.tag ? `<b class="tg">${num(p.tag)}</b>` : ''}<p class="pb">${tile(n)}${nm(n)}</p></div>`; };
 export const post = (S, n) => `<div class="o-post"><div class="ih">${tile(n)}${nm(n)}<i></i></div>${art(S, n)}<div class="if" aria-hidden="true">${ic('heart')}${ic('chat')}${ic('send')}${ic('save')}</div></div>`;
 export const reel = (S, n) => `<div class="o-reel x-${S.id}">${ph(S, 'p')}<p class="kin">${S.k.reel.split('. ').map((w, i, a) => `<span style="--i:${i}">${w}${i < a.length - 1 ? '.' : ''}</span>`).join('')}</p><div class="sd" aria-hidden="true">${ic('heart')}${ic('chat')}${ic('send')}</div><div class="by">${tile(n)}${nm(n)}</div><i class="pr" aria-hidden="true"></i></div>`;
 

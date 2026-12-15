@@ -30,7 +30,7 @@ const hero = $('.hero');
   // The pieces hug the word, and the word shrinks only if the screen is narrow.
   const fit = () => {
     word.style.removeProperty('--fs');
-    const h = stage.clientHeight, side = h * (430 / 405), room = stage.parentElement.clientWidth - side - 2 * parseFloat(getComputedStyle(stage.parentElement).paddingLeft) - 8;
+    const h = stage.clientHeight, side = h * (430 / 405), room = stage.parentElement.clientWidth - side - 2 * parseFloat(getComputedStyle(stage.parentElement).paddingLeft) - (innerWidth > 980 ? innerWidth * 0.34 : 24);
     const inset = h * 0.27, size = parseFloat(getComputedStyle(word).fontSize), pad = size * 0.34;
     let w = inner.offsetWidth;
     const k = Math.min(1, (room + inset) / (w + pad));
@@ -199,7 +199,7 @@ if (desk) {
     for (const src of new Set(list)) await new Promise((ok) => { const i = new Image(); i.onload = i.onerror = ok; i.src = src; });
   }, { rootMargin: '300px' }).observe(desk);
   const band = $('#clinics .bs'), clinic = DATA.sectors.find((s) => s.id === 'clinics');
-  if (band) band.innerHTML = parts.web(clinic, clinic.k.brand) + parts.apps(clinic, clinic.k.brand);
+  if (band) { band.children[0].innerHTML = parts.web(clinic, clinic.k.brand); band.children[1].innerHTML = parts.apps(clinic, clinic.k.brand); }
   input.value = me.name;
   $('#mine').addEventListener('click', () => { me.sector = S.id; all('input[name=want]').forEach((w) => { if (w.value) w.checked = ['w-web', 'w-ai', 'w-systems'].includes(w.id) || w.checked; }); keep(); });
   all('[data-show]').forEach((b) => b.addEventListener('click', () => { pickSector(b.dataset.show); $('#try').scrollIntoView(); input.focus({ preventScroll: true }); }));

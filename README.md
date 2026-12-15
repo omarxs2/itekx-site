@@ -32,6 +32,8 @@ npm install --no-save three@0.187 esbuild
 npx esbuild src/gl.js --bundle --minify --format=esm --outfile=assets/gl.js
 ```
 
+`scene.css` is loaded on every page, so it must not reuse a class name of the pages. The build stops if it does. Nothing may lie over text and no frame may lie over another frame: after a layout change, scroll through every page on a phone (390), a tablet (768) and a desktop (1440).
+
 Preview: `python3 -m http.server 8141 --bind 127.0.0.1`, then open http://127.0.0.1:8141
 
 ## Brand

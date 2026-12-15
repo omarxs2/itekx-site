@@ -21,8 +21,8 @@ export function build(lang, page) {
   const liveWord = t('شغّال', 'עובד', 'Live');
 
   // ---------- first screen: the logo's two pieces open around a word ----------
-  const pic = (n, w, h) => `<img data-src="/img/${n}.webp" width="${w}" height="${h}" alt="" class="${w > h ? 'wide' : w === h ? 'sq' : 'tall'}">`;
-  const ph = (n, w, h) => `<img data-src="/img/${n}.webp" width="${w}" height="${h}" alt="" class="tall ph">`;
+  const pic = (n, w, h) => `<img data-src="/img/${n}.webp" width="${w}" height="${h}" alt="" class="${w > h ? 'wide' : w === h ? 'sq' : 'tall'}" style="--r:${(w / h).toFixed(3)}">`;
+  const ph = (n, w, h) => `<img data-src="/img/${n}.webp" width="${w}" height="${h}" alt="" class="tall ph" style="--r:${(w / h).toFixed(3)}">`;
   const cardsFor = {
     web: [pic('web-saree3', 1280, 800), pic('web-fajr', 1100, 688), pic('web-omar', 1100, 688), pic('i-globe', 760, 950)],
     apps: [ph('app-saree3-home', 640, 1422), ph('app-safety-home', 390, 844), ph('app-saree3-store', 640, 1422), ph('app-safety-markup', 390, 844)],
@@ -35,6 +35,12 @@ export function build(lang, page) {
   cardsFor.ai = [cardsFor.bot[0], pic('ai-after', 900, 900), cardsFor.bot[2], pic('v-tahqiq', 540, 960)];
   const late = (h) => h.replaceAll(' src="/img/s/', ' data-src="/img/s/').replaceAll(' loading="lazy"', '');
   for (const x of secs) cardsFor[x.id] = [`<div class="pst" style="${vars(x)}">${poster(x, x.k.brand)}</div>`, `<div class="bub q">${x.chat[0]}</div>`, `<div class="push"><b>${x.auto[0]}</b><p>${x.auto[1]}</p></div>`, `<div class="mini" style="${vars(x)}">${sys(x, x.k.brand)}</div>`].map(late);
+  // On a phone the cards stand in one row, so the ones marked "nm" stay out, and "mix" means words beside a picture.
+  const rowOf = { web: [2, 3], apps: [3], bot: [3], systems: [2, 3], automation: [1], video: [3], design: [3], ai: [3] };
+  const cards = (set) => {
+    const list = cardsFor[set].map((h, n) => (rowOf[set] || [3]).includes(n) ? h.replace('class="', 'class="nm ') : h);
+    return [list.join(''), /class="(bub|push|slip)/.test(list.join('')) ? ' mix' : ''];
+  };
   const piece = (side) => side === 'l'
     ? `<svg class="pl1" viewBox="0 0 219 405" aria-hidden="true"><path d="${LEFT}"/></svg>`
     : `<svg class="pr1" viewBox="219 0 211 405" aria-hidden="true"><path d="${RIGHT}"/></svg>`;
@@ -44,7 +50,7 @@ export function build(lang, page) {
     const W = wordIsTitle ? 'h1' : 'div';
     return `<section class="hero${small ? ' small' : ''}" id="top"${tag ? ' data-pin' : ''}>
   <div class="pinx">
-    <div class="cards" aria-hidden="true">${words.map(([, set], n) => cardsFor[set] ? `<div class="g${n ? '' : ' on'}">${cardsFor[set].join('')}</div>` : '').join('')}</div>
+    <div class="cards" aria-hidden="true">${words.map(([, set], n) => cardsFor[set] ? `<div class="g${cards(set)[1]}${n ? '' : ' on'}">${cards(set)[0]}</div>` : '').join('')}</div>
     <canvas aria-hidden="true"></canvas>
     <div class="hc">
       ${h1 ? `<h1>${h1}${words.length > 1 ? `<span class="sr"> ${words.map((w) => w[0]).join(lang === 'ar' ? '، ' : ', ')}</span>` : ''}</h1>` : ''}
@@ -81,10 +87,10 @@ export function build(lang, page) {
       <div class="row">${phone('app-saree3-store', 640, 1422, t('منيو محل', 'תפריט של עסק', 'A shop menu'))}${phone('app-saree3-home', 640, 1422, t('الشاشة الرئيسية', 'מסך הבית', 'Home screen'))}${phone('app-saree3-tracking', 640, 1422, t('تتبّع الطلب', 'מעקב הזמנה', 'Order tracking'))}</div></div>
     <div class="app two"><p><b>${t('تطبيق السلامة', 'ממונה בטיחות', 'Safety Officer')}</b> ${t('تفتيش، تأشير عالصورة، وتقرير من الموقع.', 'ביקורת, סימון על תמונה ודו״ח מהשטח.', 'Inspection, photo markup and a report on site.')}</p>
       <div class="row">${phone('app-safety-home', 390, 844, t('الشاشة الرئيسية', 'מסך הבית', 'Home screen'))}${phone('app-safety-markup', 390, 844, t('تأشير على صورة', 'סימון על תמונה', 'Marking a photo'))}</div></div></div>`,
-    systems: () => `<div class="sys">
-    ${win('sys-saree3', 1440, 900, t('لوحة إدارة سريع', 'פאנל הניהול של Saree3', 'The Saree3 admin panel'), `<b>${t('لوحة سريع', 'הפאנל של Saree3', 'Saree3 panel')}</b> <span>${t('طلبات، سواقين ومحلات', 'הזמנות, שליחים ועסקים', 'Orders, drivers and shops')}</span>`, '', 'a')}
-    ${win('sys-safety', 1194, 834, t('لوحة السلامة عالتابلت', 'מערכת הבטיחות בטאבלט', 'The safety system on a tablet'), `<b>${t('نظام السلامة', 'מערכת הבטיחות', 'Safety system')}</b> <span>${t('مواقع، مخالفات وتقارير', 'אתרים, ליקויים ודו״חות', 'Sites, findings and reports')}</span>`, '', 'b')}
-    ${win('sys-shop', 1200, 756, t('نظام محل تلفونات', 'מערכת לחנות טלפונים', 'A phone shop system'), `<b>${t('نظام محل تلفونات', 'מערכת לחנות טלפונים', 'Phone shop system')}</b> <span>${t('نموذج تجريبي', 'אב טיפוס', 'Prototype')}</span>`, '', 'c')}</div>
+    systems: () => `<div class="sites">
+    ${win('sys-saree3', 1440, 900, t('لوحة إدارة سريع', 'פאנל הניהול של Saree3', 'The Saree3 admin panel'), `<b>${t('لوحة سريع', 'הפאנל של Saree3', 'Saree3 panel')}</b> <span>${t('طلبات، سواقين ومحلات', 'הזמנות, שליחים ועסקים', 'Orders, drivers and shops')}</span>`, '', 'large')}
+    ${win('sys-safety', 1194, 834, t('لوحة السلامة عالتابلت', 'מערכת הבטיחות בטאבלט', 'The safety system on a tablet'), `<b>${t('نظام السلامة', 'מערכת הבטיחות', 'Safety system')}</b> <span>${t('مواقع، مخالفات وتقارير', 'אתרים, ליקויים ודו״חות', 'Sites, findings and reports')}</span>`)}
+    ${win('sys-shop', 1200, 756, t('نظام محل تلفونات', 'מערכת לחנות טלפונים', 'A phone shop system'), `<b>${t('نظام محل تلفونات', 'מערכת לחנות טלפונים', 'Phone shop system')}</b> <span>${t('نموذج تجريبي', 'אב טיפוס', 'Prototype')}</span>`)}</div>
   <p class="note">${t('الأرقام والأسماء بهالشاشات تجريبية.', 'המספרים והשמות במסכים האלה הם להדגמה.', 'The numbers and names on these screens are demo data.')}</p>`,
     slider: () => `<figure><div class="ba" style="--p:50%">${img('ai-after', 900, 900, t('الصورة بعد التحسين', 'התמונה אחרי השיפור', 'The photo after'))}<div class="cut">${img('ai-before', 900, 900, t('الصورة الأصلية', 'התמונה המקורית', 'The original photo'))}</div><span class="tag l">${t('قبل', 'לפני', 'Before')}</span><span class="tag r">${t('بعد', 'אחרי', 'After')}</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${t('حرّك للمقارنة بين قبل وبعد', 'הזיזו להשוואה בין לפני ואחרי', 'Drag to compare before and after')}"></div>
       <figcaption><b>${t('صورة تلفون صارت صورة منيو.', 'תמונה מהטלפון הפכה לתמונה לתפריט.', 'A phone photo became a menu photo.')}</b> ${t('حرّك الخط.', 'הזיזו את הקו.', 'Drag the line.')}</figcaption></figure>`,
@@ -234,7 +240,7 @@ ${contact}`;
     const body = `${hero({ small: 1, h1: t('شو بنبني', 'מה בונים', 'What do we build for'), words: secs.map((x) => [to(x.call), x.id]), quiet: 1, sub: t('عشر قطاعات، ولكل واحد سبع حلول. اختار قطاعك.', 'עשרה תחומים, ולכל אחד שבעה פתרונות. בחרו את שלכם.', 'Ten sectors with seven solutions each. Choose yours.'), cta: '' })}
 <nav class="jump" aria-label="${t('القطاعات', 'תחומים', 'Sectors')}"><div class="in">${secs.map((x) => `<a href="#${x.id}" style="--c:${x.c}">${x.name}</a>`).join('')}</div></nav>
 <div class="bands">${secs.map((x, n) => `<section class="band" id="${x.id}" style="${vars(x)}"><div class="in"><div class="bt">${sign(x)}<h2>${x.name}</h2>${x.note ? `<p class="nt">${x.note}</p>` : ''}<p class="pain">${x.pain}</p>
-  <div class="bs" inert>${site(x, x.k.brand)}${app(x, x.k.brand)}</div></div>
+  <div class="bs"><div inert>${site(x, x.k.brand)}</div><div inert>${app(x, x.k.brand)}</div></div></div>
   <div><ul class="does">${x.does.map(([id, text]) => `<li><a href="${href(id)}">${name(id)}</a><span>${text}</span></li>`).join('')}</ul>
   ${x.proof ? `<p class="proof"><a href="${x.proof[1][0] === '/' ? href('work') + '#safety' : x.proof[1]}"${x.proof[1][0] === '/' ? '' : ` ${ext}`}>${x.proof[0]}${x.proof[1][0] === '/' ? '' : out}</a></p>` : ''}
   <p class="ba2"><button type="button" class="btn" data-show="${x.id}">${t('شوفه باسم مصلحتك', 'לראות בשם העסק שלכם', 'See it with your name')}</button><a class="to" href="#contact" data-sector="${x.id}">${t('بدي هيك', 'אני רוצה כזה', 'I want this')}${go}</a></p></div></div></section>`).join('')}</div>
